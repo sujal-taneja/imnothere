@@ -1,0 +1,130 @@
+/**
+ * imnothere — Floating hover seek bar & speed pill for Reels & Feed videos.
+ * Always dark translucent frosted glass so it reads cleanly over video in any theme.
+ */
+
+:root[data-instashade-media-off] .instashade-bar {
+  display: none !important;
+}
+
+.instashade-bar.instashade-bar-fixed {
+  position: fixed;
+  box-sizing: border-box;
+  container: inh-player / inline-size;
+  z-index: 2147483636;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(26, 24, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  color: #faf6ee;
+  font-family: var(--inh-font-mono);
+  font-size: 11px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.instashade-bar.instashade-bar-fixed.visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.instashade-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: rgba(244, 244, 246, 0.88);
+  font-weight: 400;
+  user-select: none;
+}
+
+.instashade-track {
+  position: relative;
+  flex: 1;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.instashade-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: height 0.12s ease;
+}
+
+.instashade-fill {
+  position: relative;
+  height: 3px;
+  width: 0%;
+  border-radius: 999px;
+  background: #f4b95a;
+  pointer-events: none;
+  transition: height 0.12s ease;
+}
+
+.instashade-fill::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f4b95a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.12s ease;
+}
+
+.instashade-track:hover::before,
+.instashade-track:hover .instashade-fill {
+  height: 5px;
+}
+
+.instashade-track:hover .instashade-fill::after {
+  transform: translateY(-50%) scale(1);
+}
+
+.instashade-speed {
+  background: rgba(255, 255, 255, 0.1);
+  color: #faf6ee;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  padding: 2px 7px;
+  box-shadow: 0 2px #120f0a;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  line-height: 1.25;
+  transition: background 0.12s ease;
+}
+
+.instashade-speed:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.instashade-bar :is(button, .instashade-track):focus-visible {
+  outline: 2px solid #f4b95a;
+  outline-offset: 2px;
+}
+.instashade-track:focus-visible .instashade-fill::after {
+  transform: translateY(-50%) scale(1);
+}
+@container inh-player (max-width: 224px) {
+  .instashade-time { display: none; }
+}

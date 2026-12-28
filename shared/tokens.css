@@ -1,0 +1,118 @@
+/* Extension colors follow the browser scheme. Instagram keeps its own palette. */
+@font-face {
+  font-family: "INH Pixel";
+  src: url("../fonts/silkscreen-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "INH Sans";
+  src: url("../fonts/bricolage-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "INH Sans";
+  src: url("../fonts/bricolage-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "INH Mono";
+  src: url("../fonts/space-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "INH Mono";
+  src: url("../fonts/space-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --inh-font-pixel: "INH Pixel", "INH Mono", ui-monospace, monospace;
+  --inh-font-sans: "INH Sans", system-ui, -apple-system, sans-serif;
+  --inh-font-mono: "INH Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --inh-canvas: #1a1816;
+  --inh-recessed: #131110;
+  --inh-surface: #23201d;
+  --inh-surface-hover: #2a2623;
+  --inh-border: #332e2a;
+  --inh-border-strong: #463f39;
+  --inh-divider: #292521;
+  --inh-ledge: #0c0a09;
+
+  --inh-text: #f5efe4;
+  --inh-muted: #a2988b;
+  --inh-subtle: #746b60;
+
+  --inh-accent: #f4b95a;
+  --inh-accent-ink: #f4b95a;
+  --inh-accent-hover: #f8c876;
+  --inh-accent-edge: #b47c24;
+  --inh-accent-fg: #1a1816;
+
+  --inh-switch-off: #272320;
+  --inh-switch-thumb: #f5efe4;
+  --inh-switch-thumb-off: #a2988b;
+  --inh-switch-edge: #0c0a09;
+
+  --inh-key-face: #282420;
+  --inh-key-border: #605549;
+  --inh-key-edge: #0e0c0b;
+  --inh-key-text: #f5efe4;
+
+  --inh-focus-ring: rgba(244, 185, 90, 0.55);
+  --inh-shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.52), 0 4px 0 #0c0a09;
+  --inh-backdrop: rgba(12, 10, 9, 0.72);
+
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --inh-canvas: #faf6ee;
+    --inh-recessed: #efe9dc;
+    --inh-surface: #fffdf8;
+    --inh-surface-hover: #f3ede0;
+    --inh-border: #dfd6c6;
+    --inh-border-strong: #c8bca8;
+    --inh-divider: #ebe3d5;
+    --inh-ledge: #cfc4b2;
+
+    --inh-text: #1e1b18;
+    --inh-muted: #6c6257;
+    --inh-subtle: #9a9184;
+
+    --inh-accent: #e88736;
+    --inh-accent-ink: #9d450e;
+    --inh-accent-hover: #ec8a40;
+    --inh-accent-edge: #a75114;
+    --inh-accent-fg: #25190c;
+
+    --inh-switch-off: #e6dfd1;
+    --inh-switch-thumb: #fffdf8;
+    --inh-switch-thumb-off: #fffdf8;
+    --inh-switch-edge: #c7bba7;
+
+    --inh-key-face: #fffdf8;
+    --inh-key-border: #baab91;
+    --inh-key-edge: #bdb09a;
+    --inh-key-text: #1e1b18;
+
+    --inh-focus-ring: rgba(224, 122, 47, 0.45);
+    --inh-shadow-lg: 0 18px 44px rgba(30, 27, 24, 0.14), 0 4px 0 #cfc4b2;
+    --inh-backdrop: rgba(30, 27, 24, 0.34);
+
+  }
+}

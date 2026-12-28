@@ -1,0 +1,134 @@
+/**
+ * imnothere — Profile Pic HD Lightbox & hover zoom button.
+ */
+
+:root[data-instashade-zoom-off] .instashade-avatar-zoom {
+  display: none !important;
+}
+
+.instashade-avatar-zoom {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(26, 24, 22, 0.74);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.14s ease, transform 0.14s ease;
+}
+
+*:hover > .instashade-avatar-zoom,
+.instashade-avatar-zoom:hover {
+  opacity: 1;
+}
+
+.instashade-avatar-zoom:hover {
+  background: rgba(26, 24, 22, 0.92);
+  transform: scale(1.04);
+}
+
+.instashade-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--inh-backdrop);
+  backdrop-filter: blur(10px);
+  font-family: var(--inh-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.instashade-lightbox-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: min(540px, 92vw);
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--inh-canvas);
+  border: 1px solid var(--inh-border-strong);
+  box-shadow: var(--inh-shadow-lg);
+}
+
+.instashade-lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+  background: var(--inh-recessed);
+}
+
+.instashade-lightbox-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+
+.instashade-lightbox-user {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--inh-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instashade-lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.instashade-lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--inh-border-strong);
+  background: var(--inh-recessed);
+  color: var(--inh-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+
+.instashade-lightbox-btn:hover {
+  background: var(--inh-surface-hover);
+}
+
+.instashade-lightbox-btn.primary {
+  background: var(--inh-accent);
+  border-color: var(--inh-accent-edge);
+  box-shadow: 0 2px var(--inh-accent-edge);
+  color: var(--inh-accent-fg);
+}
+
+.instashade-lightbox-btn[hidden] { display: none; }
+
+.instashade-lightbox-btn.primary:hover {
+  background: var(--inh-accent-hover);
+}

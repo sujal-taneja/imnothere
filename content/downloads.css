@@ -1,0 +1,95 @@
+/**
+ * imnothere — One-click download controls.
+ * Story download pill sits bottom-right away from Instagram's left nav and stacks
+ * cleanly above the Corner Ghost pill when both are visible.
+ */
+
+:root[data-instashade-dl-off] .instashade-dl-inline,
+:root[data-instashade-dl-off] .instashade-dl-photo,
+:root[data-instashade-dl-off] .instashade-dl-story {
+  display: none !important;
+}
+
+.instashade-dl-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
+  color: #faf6ee;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.instashade-dl-inline:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.04);
+}
+
+.instashade-dl-photo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(26, 24, 22, 0.72);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.14s ease;
+}
+
+*:hover > .instashade-dl-photo,
+.instashade-dl-photo:hover {
+  opacity: 1;
+}
+
+.instashade-dl-photo:hover {
+  background: rgba(26, 24, 22, 0.9);
+}
+
+.instashade-dl-story {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 2147483635;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(26, 24, 22, 0.76);
+  color: #faf6ee;
+  font-family: var(--inh-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-instashade-corner-on] .instashade-dl-story {
+  bottom: 54px;
+}
+
+.instashade-dl-story:hover {
+  background: rgba(26, 24, 22, 0.92);
+  border-color: rgba(255, 255, 255, 0.26);
+}

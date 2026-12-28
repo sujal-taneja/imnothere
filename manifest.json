@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "name": "imnothere",
+  "version": "0.1.0",
+  "description": "imnothere \u2014 this isn't happening. Ghost mode & controls for Instagram Web.",
+  "permissions": [
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://*.instagram.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "imnothere@local.dev",
+      "strict_min_version": "128.0"
+    }
+  },
+  "background": {
+    "scripts": [
+      "background/downloader.js"
+    ],
+    "service_worker": "background/downloader.js"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+I",
+        "mac": "Command+Shift+I"
+      },
+      "description": "Open imnothere toolbar popup"
+    }
+  },
+  "action": {
+    "default_title": "imnothere",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2",
+        "shared/panel.css",
+        "shared/keycaps.css"
+      ],
+      "matches": [
+        "*://*.instagram.com/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "src/rules.js",
+        "src/mqtt.js",
+        "src/media-index.js",
+        "content/main-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "shared/mark.js",
+        "shared/panel.js",
+        "content/navigation.js",
+        "content/bridge.js",
+        "content/media-controls.js",
+        "content/downloads.js",
+        "content/focus.js",
+        "content/extras.js",
+        "content/cheat-sheet.js"
+      ],
+      "css": [
+        "shared/tokens.css",
+        "shared/keycaps.css",
+        "content/media-controls.css",
+        "content/downloads.css",
+        "content/focus.css",
+        "content/extras.css",
+        "content/cheat-sheet.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

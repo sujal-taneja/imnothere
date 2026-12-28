@@ -1,0 +1,17 @@
+.inh-panel kbd, .instashade-cs-card kbd {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 21px;
+  padding: 0 5px;
+  border: 1px solid var(--inh-key-border);
+  border-radius: 5px;
+  background: var(--inh-key-face);
+  color: var(--inh-key-text);
+  box-shadow: 0 2px 0 var(--inh-key-edge), inset 0 1px #ffffff22;
+  font: 700 12px/1 var(--inh-font-mono);
+  vertical-align: middle;
+}
+.inh-panel .hint kbd { min-width: 18px; height: 17px; font-size: 11px; padding: 0 4px; }

@@ -1,0 +1,146 @@
+/**
+ * imnothere — Focus Mode & Ad/Suggested hiding.
+ */
+
+:root[data-instashade-hide-ads] [data-instashade-ad="1"] {
+  display: none !important;
+}
+
+:root[data-instashade-hide-ads] a[href*="threads.net"],
+:root[data-instashade-hide-ads] a[href*="threads.com"],
+:root[data-instashade-hide-ads] a[href*="meta.ai"],
+:root[data-instashade-hide-ads] a[href*="aistudio.instagram.com"] {
+  display: none !important;
+}
+
+:root[data-instashade-focus] a[href="/reels/"],
+:root[data-instashade-focus] a[href^="/reels/"],
+:root[data-instashade-focus] a[href="/explore/"],
+:root[data-instashade-focus] a[href^="/explore/"] {
+  display: none !important;
+}
+
+:root[data-instashade-focus] div:has(> a[href="/reels/"]),
+:root[data-instashade-focus] div:has(> a[href="/explore/"]) {
+  display: none !important;
+}
+
+.instashade-focus-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483630;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--inh-backdrop);
+  backdrop-filter: blur(16px);
+  font-family: var(--inh-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.instashade-focus-card {
+  box-sizing: border-box;
+  max-width: 360px;
+  width: 100%;
+  padding: 28px 26px 24px;
+  border-radius: 14px;
+  background: var(--inh-canvas);
+  border: 1px solid var(--inh-border-strong);
+  color: var(--inh-text);
+  text-align: center;
+  box-shadow: var(--inh-shadow-lg);
+}
+
+.instashade-focus-eyebrow {
+  font: 400 12px var(--inh-font-pixel);
+  color: var(--inh-accent-ink);
+  margin-bottom: 8px;
+}
+
+.instashade-focus-card h2 {
+  font: 600 22px/1.2 var(--inh-font-sans);
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  color: var(--inh-text);
+}
+
+.instashade-focus-card p {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--inh-muted);
+  margin: 0 0 20px;
+  line-height: 1.48;
+}
+
+.instashade-focus-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 9px;
+  box-sizing: border-box;
+  box-shadow: 0 3px var(--inh-accent-edge);
+  border: 1px solid var(--inh-accent-edge);
+  background: var(--inh-accent);
+  color: var(--inh-accent-fg);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.instashade-focus-primary:hover {
+  background: var(--inh-accent-hover);
+}
+
+.instashade-focus-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--inh-subtle);
+}
+
+.instashade-focus-link {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: var(--inh-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.instashade-focus-link:hover {
+  color: var(--inh-text);
+}
+
+/* Instagram sets link and visited colors on anchors, including our DM link. */
+.instashade-focus-card a.instashade-focus-primary:any-link {
+  color: var(--inh-accent-fg) !important;
+  text-decoration: none !important;
+}
+.instashade-focus-card a.instashade-focus-link:any-link {
+  color: var(--inh-muted) !important;
+  text-decoration: none !important;
+}
+.instashade-focus-card a.instashade-focus-link:any-link:hover {
+  color: var(--inh-text) !important;
+  text-decoration: underline !important;
+}
+.instashade-focus-card :is(a, button):focus-visible,
+.instashade-lightbox-card button:focus-visible {
+  outline: 2px solid var(--inh-accent-ink) !important;
+  outline-offset: 3px;
+}
+.instashade-focus-card { max-height: calc(100dvh - 48px); overflow: auto; }
+.instashade-focus-links { flex-wrap: wrap; }

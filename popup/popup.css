@@ -1,0 +1,6 @@
+html, body {
+  margin: 0;
+  width: 364px;
+  background: var(--inh-canvas);
+  color-scheme: light dark;
+}
